@@ -1,14 +1,30 @@
 import { useState } from "react"
 import words from "./wordList.json"
+import { HangmanDrawing } from "./HangmanDrawing";
+import { HangmanWord } from "./HangmanWord copy";
+import { Keyboard } from "./Keyboard";
 
 function App() {
   const [wordToGuess, setWordToGuess] = useState(() => {
     // This return a number between 0 and the lists of words
     return words[Math.floor(Math.random() * words.length)]
   })
-  const [guessedLetters, setguessedLetters] = useState<string[]>([]);
+  const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
   
-  return <h1>Hi</h1>
+  return <div
+          style={{
+            maxWidth: "800px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "2rem",
+            margin: "0 auto",
+            alignItems: "center"
+          }}>
+            <div style={{ fontSize: "2rem", textAlign: "center"}}>Lose Win</div>
+            <HangmanDrawing />
+            <HangmanWord />
+            <Keyboard />
+          </div>
 }
 
 export default App;
