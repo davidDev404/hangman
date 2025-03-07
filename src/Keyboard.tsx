@@ -28,8 +28,14 @@ const KEYS = [
     "y",
     "z",
   ]
-  
-export function Keyboard() {
+
+type Keyboard = {
+    activeLetter : string []
+    inactiveLetters : string [] 
+    addGuessedLetter : (letter:string) => void
+}
+
+export function Keyboard({activeLetter, inactiveLetters, addGuessedLetter} : KeyboardProps) {
     return (
         <div style={{
             display: "grid",
@@ -38,8 +44,16 @@ export function Keyboard() {
         }}
         >
             {KEYS.map(key => {
+                const isActive = activeLetter.includes(key)
+                const isInactive = inactiveLetters.includes(key)
+
                 return (
-                    <button className={`${styles.btn}`} key={key}>
+                    <button 
+                        onClick={() => addGuessedLetter(key)}
+                        className={`${styles.btn} ${isActive ? styles.active : ""} ${isInactive ? styles.inactive : ""}`}
+                        disabled = {isInactive || isActive}
+                        key={key}
+                    >
                         {key}
                     </button>
                 )                
